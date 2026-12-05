@@ -1,0 +1,258 @@
+/* ---------- Desk background ---------- */
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    padding: 50px 16px;
+    box-sizing: border-box;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    font-family: 'Patrick Hand', 'Comic Sans MS', cursive;
+    background: radial-gradient(circle at 30% 20%, #e584c6 0%, #da72ce 100%);
+}
+
+
+/* ---------- Paper note ---------- */
+
+.paper {
+    position: relative;
+    width: 380px;
+    max-width: 100%;
+    min-height: 544px;
+    box-sizing: border-box;
+    padding: 0 26px 32px 60px;
+
+    background-color: #fffdf6;
+    /* Blue ruled lines every 32px (matches the 32px line-height below) */
+    background-image: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 31px,
+        #a8c7e6 31px,
+        #a8c7e6 32px
+    );
+
+    border-radius: 2px;
+    transform: rotate(-1deg);
+    box-shadow:
+        0 14px 28px rgba(0, 0, 0, 0.25),
+        0 3px 6px rgba(0, 0, 0, 0.15);
+}
+
+/* Red margin line */
+.paper::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 46px;
+    width: 2px;
+    background: #f29b9b;
+}
+
+
+/* ---------- Yellow sticker ---------- */
+
+.sticker {
+    position: absolute;
+    top: -24px;
+    right: -18px;
+    z-index: 2;
+
+    width: 110px;
+    min-height: 70px;
+    box-sizing: border-box;
+    padding: 14px 12px;
+
+    text-align: center;
+    color: #5a4700;
+
+    background: linear-gradient(160deg, #fff7a1 0%, #ffe94d 100%);
+    transform: rotate(5deg);
+    box-shadow:
+        3px 8px 12px rgba(0, 0, 0, 0.28),
+        0 1px 2px rgba(0, 0, 0, 0.12);
+}
+
+/* Small folded corner on the sticker */
+.sticker::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 22px;
+    height: 22px;
+    background: linear-gradient(135deg, #e6d340 50%, #fffbd0 50%);
+    box-shadow: -2px -2px 3px rgba(0, 0, 0, 0.08);
+}
+
+.sticker h2 {
+    margin: 0;
+    font-family: 'Caveat', cursive;
+    font-size: 34px;
+    font-weight: 700;
+    line-height: 40px;
+}
+
+.sticker p {
+    margin: 6px 0 0;
+    font-size: 19px;
+    line-height: 24px;
+}
+
+#taskCount {
+    font-weight: bold;
+}
+
+
+/* ---------- Content (every block is a multiple of 32px) ---------- */
+
+.paper-content {
+    padding-top: 0;
+}
+
+.title {
+    margin: 0;
+    height: 64px;
+    line-height: 64px;
+    font-family: 'Caveat', cursive;
+    font-size: 40px;
+    font-weight: 700;
+    color: #2b4c7e;
+}
+
+
+/* ---------- Input row ---------- */
+
+.input-section {
+    display: flex;
+    gap: 8px;
+    height: 32px;
+    margin-top: 0;
+}
+
+input[type="text"] {
+    flex: 1;
+    min-width: 0;
+    height: 32px;
+    padding: 0 4px;
+    box-sizing: border-box;
+
+    background: transparent;
+    border: none;
+    border-bottom: 1px dashed #c9b27a;
+    border-radius: 0;
+    outline: none;
+
+    font-family: 'Patrick Hand', 'Comic Sans MS', cursive;
+    font-size: 20px;
+    line-height: 30px;
+    color: #222;
+}
+
+input[type="text"]::placeholder {
+    color: #9a9a9a;
+}
+
+/* Add button */
+button {
+    height: 32px;
+    padding: 0 12px;
+    box-sizing: border-box;
+
+    background-color: #2b4c7e;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+
+    font-family: 'Patrick Hand', 'Comic Sans MS', cursive;
+    font-size: 18px;
+    line-height: 32px;
+}
+
+button:hover {
+    background-color: #ff6f91;
+}
+
+
+/* ---------- Task list (each item sits on a ruled line) ---------- */
+
+ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    height: 32px;
+    margin: 0;
+    padding: 0;
+
+    background: transparent;
+    font-size: 20px;
+    line-height: 32px;
+    color: #222;
+}
+
+li span {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+li input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    margin: 0;
+    flex-shrink: 0;
+    accent-color: #2b4c7e;
+    cursor: pointer;
+}
+
+/* Completed task */
+.completed {
+    text-decoration: line-through;
+    color: #999;
+}
+
+/* Delete button: a small ink-style "x" instead of a solid button */
+.deleteBtn {
+    margin-left: auto;
+    flex-shrink: 0;
+    height: 28px;
+    padding: 0 6px;
+    background: none;
+    color: #c0392b;
+    font-size: 16px;
+    line-height: 28px;
+}
+
+.deleteBtn:hover {
+    background: none;
+    color: #7b1d13;
+    text-decoration: underline;
+}
+
+
+/* ---------- Small screens ---------- */
+
+@media (max-width: 420px) {
+    .paper {
+        padding-left: 50px;
+        padding-right: 18px;
+    }
+    .sticker {
+        right: -6px;
+        width: 130px;
+    }
+}
